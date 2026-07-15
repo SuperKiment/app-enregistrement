@@ -1,0 +1,7 @@
+<resources>
+    <string name="app_name">Enregistreur de nuit</string>
+    <string name="notif_channel_session">Session de nuit</string>
+    <string name="notif_recording_title">Session de nuit en cours</string>
+    <string name="notif_recording_text">L\'écoute est active. Bonne nuit !</string>
+    <string name="notif_stop_action">Arrêter</string>
+</resources>

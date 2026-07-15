@@ -1,0 +1,27 @@
+package com.kiment.nightrecorder
+
+import android.app.Application
+import com.kiment.nightrecorder.audio.NightRecordingService
+import com.kiment.nightrecorder.cleanup.CleanupWorker
+import com.kiment.nightrecorder.data.SessionRepository
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.SupervisorJob
+import kotlinx.coroutines.launch
+
+class NightRecorderApp : Application() {
+    override fun onCreate() {
+        super.onCreate()
+        CleanupWorker.schedule(this)
+
+        // EC-6 : session laissée ouverte par un kill du process → clôture propre.
+        CoroutineScope(SupervisorJob() + Dispatchers.IO).launch {
+            if (NightRecordingService.activeSessionId.value == null) {
+                val repository = SessionRepository(this@NightRecorderApp)
+                repository.findOpenSession()?.let {
+                    repository.closeSession(it.id, System.currentTimeMillis())
+                }
+            }
+        }
+    }
+}

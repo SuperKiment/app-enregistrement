@@ -36,6 +36,21 @@ class ClassificationRepository(private val context: Context) {
      */
     suspend fun classifyBeforePurge(clips: List<ClipEntity>) = classify(clips)
 
+    /**
+     * 2.1 : les clips classés « autre » par le mapping 3 classes de la 2.0
+     * repassent dans le modèle avec les 7 classes, tant que l'audio existe.
+     * Retourne false si la passe n'a pas pu tourner (session active) — le
+     * flag one-shot ne doit alors pas être posé.
+     */
+    suspend fun reclassifyOtherClips(): Boolean {
+        if (recordingActive()) return false
+        for (clip in clipDao.findOtherWithAudio()) {
+            val path = clip.filePath ?: continue
+            clipDao.setCategory(clip.id, classifier.classify(path).key)
+        }
+        return true
+    }
+
     private suspend fun classify(clips: List<ClipEntity>) {
         for (clip in clips) {
             val path = clip.filePath ?: continue

@@ -37,8 +37,9 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.kiment.nightrecorder.R
+import com.kiment.nightrecorder.data.HISTORY_MAIN_CATEGORIES
 import com.kiment.nightrecorder.data.NightSummary
-import com.kiment.nightrecorder.data.db.ClipCategory
+import com.kiment.nightrecorder.data.otherHistorySeconds
 import com.kiment.nightrecorder.ui.common.color
 import com.kiment.nightrecorder.ui.common.labelRes
 import java.text.SimpleDateFormat
@@ -140,18 +141,15 @@ fun HistoryScreen(
                         stringResource(R.string.history_chart_minutes_by_category),
                         style = MaterialTheme.typography.titleSmall,
                     )
-                    val unclassifiedColor = MaterialTheme.colorScheme.outlineVariant
+                    val otherColor = MaterialTheme.colorScheme.outlineVariant
                     StackedBarChart(
                         bars = shown.map { night ->
-                            ClipCategory.entries.map { category ->
+                            HISTORY_MAIN_CATEGORIES.map { category ->
                                 BarSegment(
                                     (night.secondsByCategory[category] ?: 0L) / 60f,
                                     category.color(),
                                 )
-                            } + BarSegment(
-                                (night.secondsByCategory[null] ?: 0L) / 60f,
-                                unclassifiedColor,
-                            )
+                            } + BarSegment(otherHistorySeconds(night) / 60f, otherColor)
                         },
                         xLabels = xLabels,
                     )
@@ -173,12 +171,12 @@ private fun CategoryLegend() {
             .padding(top = 4.dp),
         horizontalArrangement = Arrangement.spacedBy(12.dp),
     ) {
-        for (category in ClipCategory.entries) {
+        for (category in HISTORY_MAIN_CATEGORIES) {
             LegendItem(category.color(), stringResource(category.labelRes))
         }
         LegendItem(
             MaterialTheme.colorScheme.outlineVariant,
-            stringResource(R.string.category_unclassified),
+            stringResource(R.string.category_other),
         )
     }
 }

@@ -10,6 +10,11 @@ import kotlin.math.sqrt
  * mise à jour uniquement hors événement, pour que les bruits détectés ne remontent
  * pas le plancher. Seuil = plancher + [marginDb]. Un événement se termine après
  * [hangoverSeconds] consécutives sous le seuil (hystérésis).
+ *
+ * Gate de déclenchement : un événement ne démarre qu'après [minTriggerSeconds]
+ * de son soutenu au-dessus du seuil (micro-creux tolérés jusqu'à
+ * [triggerGraceSeconds]). Les chocs brefs (lit, draps) ne créent donc pas de
+ * clip ; le pre-roll conserve le début du son pour les vrais événements.
  */
 class SoundDetector(
     private val sampleRate: Int = 16_000,
@@ -17,6 +22,8 @@ class SoundDetector(
     private val floorWindowSeconds: Double = 300.0,
     private val hangoverSeconds: Double = 3.0,
     private val warmupSeconds: Double = 5.0,
+    private val minTriggerSeconds: Double = 0.4,
+    private val triggerGraceSeconds: Double = 0.15,
 ) {
     enum class Transition { IDLE, EVENT_START, EVENT_ONGOING, EVENT_END }
 
@@ -35,6 +42,8 @@ class SoundDetector(
     private var warmedUpSeconds = 0.0
     private var inEvent = false
     private var quietSeconds = 0.0
+    private var pendingLoudSeconds = 0.0
+    private var pendingQuietSeconds = 0.0
 
     fun processFrame(frame: ShortArray): FrameResult {
         val frameSeconds = frame.size.toDouble() / sampleRate
@@ -60,10 +69,24 @@ class SoundDetector(
         val transition: Transition
         if (!inEvent) {
             if (loud) {
-                inEvent = true
-                quietSeconds = 0.0
-                transition = Transition.EVENT_START
+                pendingLoudSeconds += frameSeconds
+                pendingQuietSeconds = 0.0
+                if (pendingLoudSeconds >= minTriggerSeconds) {
+                    inEvent = true
+                    quietSeconds = 0.0
+                    pendingLoudSeconds = 0.0
+                    transition = Transition.EVENT_START
+                } else {
+                    transition = Transition.IDLE
+                }
             } else {
+                if (pendingLoudSeconds > 0.0) {
+                    pendingQuietSeconds += frameSeconds
+                    if (pendingQuietSeconds >= triggerGraceSeconds) {
+                        pendingLoudSeconds = 0.0
+                        pendingQuietSeconds = 0.0
+                    }
+                }
                 transition = Transition.IDLE
             }
         } else {

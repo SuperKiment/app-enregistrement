@@ -27,7 +27,8 @@ COMMENT ÇA MARCHE
 
 ☀️ Le matin : arrêt automatique à l'heure choisie. Le rapport de nuit affiche :
 • la timeline des clips, écoutables d'un geste
-• le type de chaque son, détecté sur l'appareil : ronflement, parole ou autre
+• le type de chaque son, détecté sur l'appareil : ronflement, parole, toux, rire…
+• les bruits mineurs (respiration, mouvements du lit) repliés pour un rapport lisible
 • le graphe du niveau sonore de la nuit
 • les statistiques : nombre d'événements, durée bruyante, périodes agitées
 

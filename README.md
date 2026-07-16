@@ -7,7 +7,8 @@ App Android personnelle : elle écoute pendant que tu dors et te montre le matin
 - **Coucher** : bouton « Je dors » → service de premier plan qui écoute toute la nuit (notification persistante). Avertissement si le téléphone n'est pas branché.
 - **Nuit** : enregistrement déclenché par le son. Le seuil suit le bruit de fond (plancher glissant ~5 min + marge réglable), chaque clip inclut ~5 s de pré-déclenchement. Le niveau sonore est agrégé par minute.
 - **Matin** : arrêt automatique à l'heure choisie (ou bouton stop). Rapport de nuit : timeline des clips écoutables, favoris, graphe de bruit, stats (événements, durée bruyante, périodes agitées).
-- **Catégories (2.0)** : chaque clip est étiqueté ronflement / parole / autre par un modèle audio local (YAMNet TFLite embarqué, aucun réseau). Classification à l'ouverture du rapport ou de l'historique, filet dans le worker de rétention avant purge.
+- **Catégories (2.0, étendues en 2.1)** : chaque clip est étiqueté ronflement / parole / toux / rire / souffle / mouvement / autre par un modèle audio local (YAMNet TFLite embarqué, aucun réseau). Classification à l'ouverture du rapport ou de l'historique, filet dans le worker de rétention avant purge.
+- **Rapport lisible (2.1)** : déclenchement seulement après ~400 ms de son soutenu (les chocs brefs ne créent plus de clip) ; les bruits mineurs (souffle, mouvement) sont repliés sous une ligne dépliable.
 - **Historique (2.0)** : tendances sur 7/30 nuits — événements par nuit, minutes bruyantes par type de son.
 - **Export (2.0)** : partage d'un clip (share sheet) ou copie dans Téléchargements (API 29+).
 - **Rétention** : les clips non-favoris sont effacés après N jours (défaut 7) ; les stats (et catégories) sont conservées.

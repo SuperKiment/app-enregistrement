@@ -36,6 +36,16 @@ class SettingsRepository(private val context: Context) {
         val MARGIN_DB = doublePreferencesKey("margin_db")
         val DISCLOSURE_ACCEPTED = booleanPreferencesKey("disclosure_accepted")
         val ONBOARDING_DONE = booleanPreferencesKey("onboarding_done")
+        val RECLASSIFIED_2_1 = booleanPreferencesKey("reclassified_2_1")
+    }
+
+    /** Reclassement one-shot 2.1 (clips « autre » → 7 classes) déjà effectué. */
+    val reclassified21: Flow<Boolean> = context.dataStore.data.map { p ->
+        p[Keys.RECLASSIFIED_2_1] ?: false
+    }
+
+    suspend fun setReclassified21() {
+        context.dataStore.edit { it[Keys.RECLASSIFIED_2_1] = true }
     }
 
     /** Divulgation micro acceptée au premier lancement (exigence policy Play). */

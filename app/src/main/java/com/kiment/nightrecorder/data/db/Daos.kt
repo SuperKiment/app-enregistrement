@@ -68,6 +68,12 @@ interface ClipDao {
     )
     suspend fun findUnclassifiedWithAudio(): List<ClipEntity>
 
+    @Query(
+        "SELECT * FROM clips WHERE incident = 0 AND category = 'other' " +
+            "AND filePath IS NOT NULL",
+    )
+    suspend fun findOtherWithAudio(): List<ClipEntity>
+
     @Query("SELECT * FROM clips WHERE incident = 0")
     fun observeAll(): Flow<List<ClipEntity>>
 }

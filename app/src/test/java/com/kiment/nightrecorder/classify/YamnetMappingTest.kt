@@ -51,8 +51,53 @@ class YamnetMappingTest {
     }
 
     @Test
+    fun `toux dominante donne COUGH`() {
+        val windows = listOf(scores(42 to 0.5f, 0 to 0.2f))
+        assertEquals(ClipCategory.COUGH, YamnetMapping.categorize(windows))
+    }
+
+    @Test
+    fun `rire dominant donne LAUGH`() {
+        val windows = listOf(scores(13 to 0.6f, 0 to 0.3f))
+        assertEquals(ClipCategory.LAUGH, YamnetMapping.categorize(windows))
+    }
+
+    @Test
+    fun `respiration dominante donne BREATH`() {
+        val windows = listOf(scores(36 to 0.4f, 40 to 0.3f))
+        assertEquals(ClipCategory.BREATH, YamnetMapping.categorize(windows))
+    }
+
+    @Test
+    fun `frottement dominant donne MOVEMENT`() {
+        val windows = listOf(scores(481 to 0.5f, 454 to 0.2f))
+        assertEquals(ClipCategory.MOVEMENT, YamnetMapping.categorize(windows))
+    }
+
+    @Test
+    fun `respiration sous le seuil mais presente donne OTHER`() {
+        val windows = listOf(scores(36 to 0.09f))
+        assertEquals(ClipCategory.OTHER, YamnetMapping.categorize(windows))
+    }
+
+    @Test
+    fun `egalite parfaite ronflement-respiration donne SNORING`() {
+        val windows = listOf(scores(38 to 0.4f, 36 to 0.4f))
+        assertEquals(ClipCategory.SNORING, YamnetMapping.categorize(windows))
+    }
+
+    @Test
+    fun `categories insignifiantes marquees pour le repli`() {
+        assertEquals(true, ClipCategory.BREATH.insignificant)
+        assertEquals(true, ClipCategory.MOVEMENT.insignificant)
+        assertEquals(false, ClipCategory.SNORING.insignificant)
+        assertEquals(false, ClipCategory.OTHER.insignificant)
+    }
+
+    @Test
     fun `fromKey retrouve la categorie et tolere l'inconnu`() {
         assertEquals(ClipCategory.SNORING, ClipCategory.fromKey("snoring"))
+        assertEquals(ClipCategory.BREATH, ClipCategory.fromKey("breath"))
         assertEquals(null, ClipCategory.fromKey("unknown"))
         assertEquals(null, ClipCategory.fromKey(null))
     }

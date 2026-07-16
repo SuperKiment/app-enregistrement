@@ -18,6 +18,24 @@ data class NightSummary(
 )
 
 /**
+ * Catégories tracées individuellement dans le graphe Historique. Les autres
+ * (souffle, mouvement, autre, non classifié) sont agrégées en un seul segment
+ * « autre » pour garder le graphe lisible (FR-5 2.1).
+ */
+val HISTORY_MAIN_CATEGORIES = listOf(
+    ClipCategory.SNORING,
+    ClipCategory.SPEECH,
+    ClipCategory.COUGH,
+    ClipCategory.LAUGH,
+)
+
+/** Secondes agrégées du segment « autre » de l'historique pour une nuit. */
+fun otherHistorySeconds(summary: NightSummary): Long =
+    summary.secondsByCategory
+        .filterKeys { it !in HISTORY_MAIN_CATEGORIES }
+        .values.sum()
+
+/**
  * Agrège sessions + clips (hors incidents) en résumés de nuits, de la plus
  * récente à la plus ancienne. Logique pure, testée en JVM.
  */

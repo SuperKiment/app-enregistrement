@@ -5,7 +5,9 @@ import com.kiment.nightrecorder.audio.NightRecordingService
 import com.kiment.nightrecorder.classify.ClassificationRepository
 import com.kiment.nightrecorder.cleanup.CleanupWorker
 import com.kiment.nightrecorder.data.SessionRepository
+import com.kiment.nightrecorder.data.SettingsRepository
 import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.launch
@@ -24,7 +26,13 @@ class NightRecorderApp : Application() {
                 }
                 // 2.0 : rattrapage des clips jamais classifiés (migration
                 // one-shot incluse) — la requête se vide d'elle-même ensuite.
-                ClassificationRepository(this@NightRecorderApp).classifyAllPending()
+                val classification = ClassificationRepository(this@NightRecorderApp)
+                classification.classifyAllPending()
+                // 2.1 : reclassement one-shot des « autre » avec les 7 classes.
+                val settings = SettingsRepository(this@NightRecorderApp)
+                if (!settings.reclassified21.first() && classification.reclassifyOtherClips()) {
+                    settings.setReclassified21()
+                }
             }
         }
     }

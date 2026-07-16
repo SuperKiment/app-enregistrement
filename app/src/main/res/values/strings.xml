@@ -57,9 +57,14 @@
     <!-- Catégories de sons -->
     <string name="category_snoring">Snoring</string>
     <string name="category_speech">Speech</string>
+    <string name="category_cough">Cough</string>
+    <string name="category_laugh">Laughter</string>
+    <string name="category_breath">Breathing</string>
+    <string name="category_movement">Movement</string>
     <string name="category_other">Other</string>
     <string name="category_unclassified">Not classified</string>
     <string name="category_pending">Analyzing…</string>
+    <string name="report_folded_clips">%d minor clips collapsed (breathing, movement)</string>
     <string name="filter_all">All</string>
 
     <!-- Export -->

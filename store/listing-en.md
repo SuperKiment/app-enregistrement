@@ -27,7 +27,8 @@ HOW IT WORKS
 
 ☀️ In the morning: automatic stop at the time you choose. The night report shows:
 • the timeline of clips, playable with one tap
-• the type of each sound, detected on your device: snoring, speech or other
+• the type of each sound, detected on your device: snoring, speech, coughing, laughter…
+• minor noises (breathing, bed movements) collapsed so the report stays readable
 • the noise level graph of the night
 • statistics: number of events, noisy time, restless periods
 

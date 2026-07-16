@@ -67,5 +67,8 @@ Objectif : publier la V1 fonctionnelle sur le Play Store (production publique). 
 ## 2.0 — Historique, classification des sons, export, EN (2026-07)
 Spécification complète : [docs/SPEC-2.0.md](docs/SPEC-2.0.md).
 
+## 2.1 / 2.2 — Faux positifs, 7 catégories, sauvegarde locale (2026-07)
+Spécification complète : [docs/SPEC-2.x.md](docs/SPEC-2.x.md).
+
 ## Open Questions
 (aucune)

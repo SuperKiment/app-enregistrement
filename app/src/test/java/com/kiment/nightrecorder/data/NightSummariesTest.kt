@@ -66,6 +66,32 @@ class NightSummariesTest {
     }
 
     @Test
+    fun `regroupement historique agrege souffle mouvement autre et non classifie`() {
+        val night = buildNightSummaries(
+            listOf(session(1, 0)),
+            listOf(
+                clip(1, 60, "snoring"),
+                clip(1, 30, "breath"),
+                clip(1, 20, "movement"),
+                clip(1, 15, "other"),
+                clip(1, 10, null),
+                clip(1, 5, "cough"),
+            ),
+        ).single()
+        assertEquals(75L, otherHistorySeconds(night))
+        assertEquals(60L, night.secondsByCategory[ClipCategory.SNORING])
+        assertEquals(5L, night.secondsByCategory[ClipCategory.COUGH])
+        // Les 4 catégories principales du graphe n'incluent ni souffle ni mouvement.
+        assertEquals(
+            listOf(
+                ClipCategory.SNORING, ClipCategory.SPEECH,
+                ClipCategory.COUGH, ClipCategory.LAUGH,
+            ),
+            HISTORY_MAIN_CATEGORIES,
+        )
+    }
+
+    @Test
     fun `nuit sans clips donne des compteurs a zero`() {
         val night = buildNightSummaries(listOf(session(1, 0)), emptyList()).single()
         assertEquals(0, night.eventCount)

@@ -12,10 +12,18 @@ data class SessionEntity(
     val endEpochMs: Long? = null,
 )
 
-/** Catégorie de son d'un clip, stockée par sa [key] en base. */
-enum class ClipCategory(val key: String) {
+/**
+ * Catégorie de son d'un clip, stockée par sa [key] en base.
+ * [insignificant] : catégories repliées par défaut dans le rapport (bruits
+ * de sommeil sans intérêt : respiration, mouvements du lit).
+ */
+enum class ClipCategory(val key: String, val insignificant: Boolean = false) {
     SNORING("snoring"),
     SPEECH("speech"),
+    COUGH("cough"),
+    LAUGH("laugh"),
+    BREATH("breath", insignificant = true),
+    MOVEMENT("movement", insignificant = true),
     OTHER("other");
 
     companion object {

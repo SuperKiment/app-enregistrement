@@ -122,6 +122,18 @@ La 2.0 (`versionCode 2`) ajoute : écran Historique, détection ronflement/parol
 
 ---
 
+## Mise à jour 2.1 (2026-07)
+
+La 2.1 (`versionCode 3`) : moins de faux déclenchements (durée minimale de son soutenu avant enregistrement), 7 catégories de sons (toux, rire, souffle, mouvement en plus), bruits mineurs repliés dans le rapport. À faire dans la console :
+
+1. **Release** : uploader le nouvel AAB. Notes de version :
+   - FR : `Moins de faux déclenchements, 7 types de sons détectés (toux, rire…), les bruits mineurs sont repliés dans le rapport.`
+   - EN : `Fewer false triggers, 7 sound types detected (cough, laughter…), minor noises are now collapsed in the report.`
+2. **Fiche store** : descriptions FR/EN mises à jour (`listing-fr.md` / `listing-en.md`), captures 02-rapport et 03-historique remplacées (`screenshots/`).
+3. **Déclarations inchangées** : aucune nouvelle permission, classification toujours locale → rien à re-remplir.
+
+---
+
 ## Checklist actions humaines (rien de bloquant côté code)
 
 - [ ] Héberger `privacy-policy.html`, noter l'URL

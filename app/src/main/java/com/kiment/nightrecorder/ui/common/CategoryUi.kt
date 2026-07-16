@@ -21,6 +21,10 @@ val ClipCategory.labelRes: Int
     get() = when (this) {
         ClipCategory.SNORING -> R.string.category_snoring
         ClipCategory.SPEECH -> R.string.category_speech
+        ClipCategory.COUGH -> R.string.category_cough
+        ClipCategory.LAUGH -> R.string.category_laugh
+        ClipCategory.BREATH -> R.string.category_breath
+        ClipCategory.MOVEMENT -> R.string.category_movement
         ClipCategory.OTHER -> R.string.category_other
     }
 
@@ -29,6 +33,10 @@ val ClipCategory.labelRes: Int
 fun ClipCategory.color(): Color = when (this) {
     ClipCategory.SNORING -> MaterialTheme.colorScheme.primary
     ClipCategory.SPEECH -> MaterialTheme.colorScheme.tertiary
+    ClipCategory.COUGH -> MaterialTheme.colorScheme.error
+    ClipCategory.LAUGH -> MaterialTheme.colorScheme.secondary
+    ClipCategory.BREATH -> MaterialTheme.colorScheme.outlineVariant
+    ClipCategory.MOVEMENT -> MaterialTheme.colorScheme.onSurfaceVariant
     ClipCategory.OTHER -> MaterialTheme.colorScheme.outline
 }
 

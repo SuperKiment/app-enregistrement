@@ -26,10 +26,21 @@ class SoundDetectorTest {
         floorWindowSeconds = 300.0,
         hangoverSeconds = 3.0,
         warmupSeconds = 5.0,
+        minTriggerSeconds = 0.4,
+        triggerGraceSeconds = 0.15,
     )
 
     private fun warmup(detector: SoundDetector, frame: () -> ShortArray = ::silence) {
         repeat(51) { detector.processFrame(frame()) } // > 5 s de warmup
+    }
+
+    /** Son soutenu : 4 frames de 100 ms au-dessus du seuil → EVENT_START sur la 4e. */
+    private fun trigger(detector: SoundDetector): SoundDetector.FrameResult {
+        repeat(3) {
+            val r = detector.processFrame(tone(0.5))
+            assertEquals(Transition.IDLE, r.transition)
+        }
+        return detector.processFrame(tone(0.5))
     }
 
     @Test
@@ -47,7 +58,7 @@ class SoundDetectorTest {
         val detector = newDetector()
         warmup(detector)
 
-        val start = detector.processFrame(tone(0.5))
+        val start = trigger(detector)
         assertEquals(Transition.EVENT_START, start.transition)
 
         // Retour au calme : l'événement reste ouvert pendant le hangover…
@@ -68,7 +79,7 @@ class SoundDetectorTest {
         val detector = newDetector()
         warmup(detector)
 
-        detector.processFrame(tone(0.5)) // EVENT_START
+        trigger(detector) // EVENT_START
         repeat(20) { detector.processFrame(silence()) } // 2 s de calme
         detector.processFrame(tone(0.5)) // re-bruit → compteur remis à zéro
         repeat(29) { // encore 2.9 s de calme : toujours ouvert
@@ -77,6 +88,50 @@ class SoundDetectorTest {
         }
         val end = detector.processFrame(silence())
         assertEquals(Transition.EVENT_END, end.transition)
+    }
+
+    @Test
+    fun `choc bref sous la duree minimale ne declenche pas`() {
+        val detector = newDetector()
+        warmup(detector)
+
+        // 300 ms de bruit fort (3 frames) : sous les 400 ms requis.
+        repeat(3) {
+            val r = detector.processFrame(tone(0.8))
+            assertEquals(Transition.IDLE, r.transition)
+        }
+        repeat(60) {
+            val r = detector.processFrame(silence())
+            assertEquals(Transition.IDLE, r.transition)
+        }
+    }
+
+    @Test
+    fun `chocs brefs repetes mais espaces ne declenchent pas`() {
+        val detector = newDetector()
+        warmup(detector)
+
+        repeat(10) {
+            repeat(2) { // 200 ms de choc
+                assertEquals(Transition.IDLE, detector.processFrame(tone(0.8)).transition)
+            }
+            repeat(5) { // 500 ms de calme : le cumul est réinitialisé (grace 150 ms dépassée)
+                assertEquals(Transition.IDLE, detector.processFrame(silence()).transition)
+            }
+        }
+    }
+
+    @Test
+    fun `micro-creux pendant le declenchement est tolere`() {
+        val detector = newDetector()
+        warmup(detector)
+
+        // 2 frames fortes, 1 creux de 100 ms (< grace 150 ms), 2 frames fortes :
+        // le cumul atteint 400 ms → EVENT_START.
+        repeat(2) { assertEquals(Transition.IDLE, detector.processFrame(tone(0.5)).transition) }
+        assertEquals(Transition.IDLE, detector.processFrame(silence()).transition)
+        assertEquals(Transition.IDLE, detector.processFrame(tone(0.5)).transition)
+        assertEquals(Transition.EVENT_START, detector.processFrame(tone(0.5)).transition)
     }
 
     @Test

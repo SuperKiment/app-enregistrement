@@ -57,9 +57,14 @@
     <!-- Catégories de sons -->
     <string name="category_snoring">Ronflement</string>
     <string name="category_speech">Parole</string>
+    <string name="category_cough">Toux</string>
+    <string name="category_laugh">Rire</string>
+    <string name="category_breath">Souffle</string>
+    <string name="category_movement">Mouvement</string>
     <string name="category_other">Autre</string>
     <string name="category_unclassified">Non classifié</string>
     <string name="category_pending">Analyse…</string>
+    <string name="report_folded_clips">%d clips repliés (souffle, mouvement)</string>
     <string name="filter_all">Tous</string>
 
     <!-- Export -->

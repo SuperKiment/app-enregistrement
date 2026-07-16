@@ -62,26 +62,39 @@ class DemoSeedReceiver : BroadcastReceiver() {
             val events = if (daysAgo == 1) {
                 listOf(
                     Event(95, 32, -18.0, ClipCategory.SNORING),
+                    Event(120, 12, -30.0, ClipCategory.BREATH),
                     Event(183, 8, -26.0, ClipCategory.SPEECH),
+                    Event(211, 9, -27.0, ClipCategory.MOVEMENT),
+                    Event(245, 11, -22.0, ClipCategory.COUGH),
                     Event(280, 66, -12.0, ClipCategory.SNORING, favorite = true),
                     Event(288, 24, -16.0, ClipCategory.SNORING),
+                    Event(310, 14, -29.0, ClipCategory.BREATH),
                     Event(358, 14, -23.0, ClipCategory.SPEECH),
+                    Event(402, 7, -25.0, ClipCategory.LAUGH),
+                    Event(431, 10, -28.0, ClipCategory.MOVEMENT),
                     Event(446, 21, -19.0, ClipCategory.OTHER),
                 )
             } else {
                 // Le ronflement s'installe sur la seconde semaine : la
                 // tendance se voit sur le graphe croisé de l'Historique.
-                val snoringBias = if (daysAgo <= 7) 0.55 else 0.25
-                List(random.nextInt(2, 9)) {
+                val snoringBias = if (daysAgo <= 7) 0.45 else 0.2
+                List(random.nextInt(3, 10)) {
                     val roll = random.nextDouble()
                     val category = when {
                         roll < snoringBias -> ClipCategory.SNORING
-                        roll < snoringBias + 0.25 -> ClipCategory.SPEECH
+                        roll < snoringBias + 0.2 -> ClipCategory.SPEECH
+                        roll < snoringBias + 0.28 -> ClipCategory.COUGH
+                        roll < snoringBias + 0.33 -> ClipCategory.LAUGH
+                        roll < snoringBias + 0.45 -> ClipCategory.BREATH
+                        roll < snoringBias + 0.55 -> ClipCategory.MOVEMENT
                         else -> ClipCategory.OTHER
                     }
                     val seconds = when (category) {
                         ClipCategory.SNORING -> random.nextInt(25, 110)
                         ClipCategory.SPEECH -> random.nextInt(5, 25)
+                        ClipCategory.COUGH, ClipCategory.LAUGH -> random.nextInt(5, 15)
+                        ClipCategory.BREATH -> random.nextInt(10, 30)
+                        ClipCategory.MOVEMENT -> random.nextInt(5, 15)
                         else -> random.nextInt(5, 40)
                     }
                     Event(

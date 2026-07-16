@@ -2,6 +2,7 @@ package com.kiment.nightrecorder
 
 import android.app.Application
 import com.kiment.nightrecorder.audio.NightRecordingService
+import com.kiment.nightrecorder.classify.ClassificationRepository
 import com.kiment.nightrecorder.cleanup.CleanupWorker
 import com.kiment.nightrecorder.data.SessionRepository
 import kotlinx.coroutines.CoroutineScope
@@ -21,6 +22,9 @@ class NightRecorderApp : Application() {
                 repository.findOpenSession()?.let {
                     repository.closeSession(it.id, System.currentTimeMillis())
                 }
+                // 2.0 : rattrapage des clips jamais classifiés (migration
+                // one-shot incluse) — la requête se vide d'elle-même ensuite.
+                ClassificationRepository(this@NightRecorderApp).classifyAllPending()
             }
         }
     }

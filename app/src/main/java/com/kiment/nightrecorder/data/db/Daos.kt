@@ -52,6 +52,24 @@ interface ClipDao {
 
     @Query("SELECT COUNT(*) FROM clips WHERE sessionId = :sessionId AND incident = 0")
     suspend fun countEvents(sessionId: Long): Int
+
+    @Query("UPDATE clips SET category = :category WHERE id = :id")
+    suspend fun setCategory(id: Long, category: String)
+
+    @Query(
+        "SELECT * FROM clips WHERE sessionId = :sessionId AND incident = 0 " +
+            "AND category IS NULL AND filePath IS NOT NULL",
+    )
+    suspend fun findUnclassifiedForSession(sessionId: Long): List<ClipEntity>
+
+    @Query(
+        "SELECT * FROM clips WHERE incident = 0 AND category IS NULL " +
+            "AND filePath IS NOT NULL",
+    )
+    suspend fun findUnclassifiedWithAudio(): List<ClipEntity>
+
+    @Query("SELECT * FROM clips WHERE incident = 0")
+    fun observeAll(): Flow<List<ClipEntity>>
 }
 
 @Dao

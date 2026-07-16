@@ -35,6 +35,7 @@ class SettingsRepository(private val context: Context) {
         val RETENTION_DAYS = intPreferencesKey("retention_days")
         val MARGIN_DB = doublePreferencesKey("margin_db")
         val DISCLOSURE_ACCEPTED = booleanPreferencesKey("disclosure_accepted")
+        val ONBOARDING_DONE = booleanPreferencesKey("onboarding_done")
     }
 
     /** Divulgation micro acceptée au premier lancement (exigence policy Play). */
@@ -44,6 +45,15 @@ class SettingsRepository(private val context: Context) {
 
     suspend fun setDisclosureAccepted() {
         context.dataStore.edit { it[Keys.DISCLOSURE_ACCEPTED] = true }
+    }
+
+    /** Onboarding vu (ou passé) au premier lancement. */
+    val onboardingDone: Flow<Boolean> = context.dataStore.data.map { p ->
+        p[Keys.ONBOARDING_DONE] ?: false
+    }
+
+    suspend fun setOnboardingDone() {
+        context.dataStore.edit { it[Keys.ONBOARDING_DONE] = true }
     }
 
     val settings: Flow<Settings> = context.dataStore.data.map { p ->

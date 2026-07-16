@@ -23,8 +23,8 @@ android {
         applicationId = "com.kiment.nightrecorder"
         minSdk = 26
         targetSdk = 35
-        versionCode = 1
-        versionName = "1.0"
+        versionCode = 2
+        versionName = "2.0"
     }
 
     signingConfigs {
@@ -60,6 +60,10 @@ android {
     buildFeatures {
         compose = true
     }
+    androidResources {
+        // Le modèle TFLite doit rester non compressé pour être mappé en mémoire.
+        noCompress += "tflite"
+    }
 }
 
 dependencies {
@@ -81,6 +85,7 @@ dependencies {
     implementation(libs.androidx.datastore.preferences)
     implementation(libs.androidx.work.runtime.ktx)
     implementation(libs.androidx.media3.exoplayer)
+    implementation(libs.tensorflow.lite)
     testImplementation(libs.junit)
     debugImplementation(libs.androidx.compose.ui.tooling)
 }

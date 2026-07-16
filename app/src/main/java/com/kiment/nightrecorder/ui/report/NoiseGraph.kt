@@ -42,7 +42,7 @@ fun NoiseGraph(
     val maxDb = ceil((samples.maxOf { it.maxDb } + 3) / 10) * 10
     val startMs = samples.first().minuteEpochMs
     val endMs = samples.last().minuteEpochMs
-    val hourFormat = SimpleDateFormat("HH:mm", Locale.FRENCH)
+    val hourFormat = SimpleDateFormat("HH:mm", Locale.getDefault())
 
     Canvas(
         modifier = modifier

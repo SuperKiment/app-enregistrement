@@ -1,0 +1,100 @@
+<resources>
+    <string name="app_name">Enregistreur de nuit</string>
+
+    <!-- Notification de session -->
+    <string name="notif_channel_session">Session de nuit</string>
+    <string name="notif_recording_title">Session de nuit en cours</string>
+    <string name="notif_recording_text">L\'écoute est active. Bonne nuit !</string>
+    <string name="notif_stop_action">Arrêter</string>
+
+    <!-- Incidents (texte figé en base au moment de l\'enregistrement) -->
+    <string name="incident_mic_error">Erreur micro : %1$s</string>
+    <string name="incident_clip_write_failed">Échec écriture clip : %1$s</string>
+    <string name="incident_storage_full">Stockage plein : clips audio suspendus, stats conservées</string>
+
+    <!-- Home -->
+    <string name="cd_settings">Réglages</string>
+    <string name="cd_history">Historique</string>
+    <string name="home_session_running">Session en cours…</string>
+    <string name="home_stop_session">Arrêter la session</string>
+    <string name="home_sleep_button">Je dors</string>
+    <string name="home_recorded_nights">Nuits enregistrées</string>
+    <string name="home_session_ongoing">en cours</string>
+
+    <string name="disclosure_title">Enregistrement pendant le sommeil</string>
+    <string name="disclosure_text">Pendant une session de nuit, cette application utilise le microphone pour enregistrer de l\'audio, uniquement quand un son dépasse le bruit de fond.\n\nTout reste sur ton téléphone : aucun enregistrement ni aucune donnée ne quitte l\'appareil (l\'application n\'a pas d\'accès Internet). Les clips non favoris sont supprimés automatiquement après quelques jours.</string>
+    <string name="disclosure_accept">J\'accepte</string>
+    <string name="disclosure_refuse">Refuser</string>
+
+    <string name="charge_title">Téléphone non branché</string>
+    <string name="charge_text">L\'écoute dure toute la nuit : branche le téléphone pour éviter de vider la batterie. Continuer quand même ?</string>
+    <string name="charge_continue">Continuer</string>
+    <string name="charge_cancel">Annuler</string>
+
+    <string name="mic_required_title">Micro requis</string>
+    <string name="mic_required_text">Sans accès au micro, impossible d\'écouter la nuit. Autorise le micro dans Réglages système → Applications.</string>
+    <string name="ok">OK</string>
+
+    <!-- Rapport de nuit -->
+    <string name="report_title_night_of">Nuit du %1$s</string>
+    <string name="report_title_fallback">Rapport de nuit</string>
+    <string name="cd_back">Retour</string>
+    <string name="report_noise_graph_title">Bruit max par minute (dB)</string>
+    <string name="report_timeline">Timeline</string>
+    <string name="report_quiet_night">Nuit calme : aucun événement sonore détecté.</string>
+    <string name="report_stat_events">Événements</string>
+    <string name="report_stat_noisy_duration">Durée bruyante</string>
+    <string name="report_stat_agitated">Périodes agitées</string>
+    <string name="report_duration_min_s">%1$d min %2$d s</string>
+    <string name="report_duration_s">%1$d s</string>
+    <string name="report_detail_deleted">%1$s — audio supprimé (rétention)</string>
+    <string name="cd_play">Écouter</string>
+    <string name="cd_stop">Arrêter</string>
+    <string name="cd_favorite">Favori</string>
+    <string name="cd_incident">Incident</string>
+    <string name="incident_fallback">Incident</string>
+
+    <!-- Catégories de sons -->
+    <string name="category_snoring">Ronflement</string>
+    <string name="category_speech">Parole</string>
+    <string name="category_other">Autre</string>
+    <string name="category_unclassified">Non classifié</string>
+    <string name="category_pending">Analyse…</string>
+    <string name="filter_all">Tous</string>
+
+    <!-- Export -->
+    <string name="export_share">Partager</string>
+    <string name="export_save_downloads">Enregistrer dans Téléchargements</string>
+    <string name="export_saved">Enregistré dans Téléchargements : %1$s</string>
+    <string name="export_failed">Échec de l\'export</string>
+
+    <!-- Réglages -->
+    <string name="settings_title">Réglages</string>
+    <string name="settings_autostop_label">Arrêt automatique</string>
+    <string name="settings_autostop_desc">Heure à laquelle la session s\'arrête toute seule le matin.</string>
+    <string name="settings_retention_label">Rétention des clips</string>
+    <string name="settings_retention_value">%1$d jours</string>
+    <string name="settings_retention_desc">Les clips non-favoris sont effacés après ce délai. Les stats de nuit sont toujours conservées.</string>
+    <string name="settings_margin_label">Sensibilité (marge au-dessus du bruit de fond)</string>
+    <string name="settings_margin_desc">Marge basse = plus sensible (plus de clips). Marge haute = seulement les sons forts.</string>
+
+    <!-- Historique -->
+    <string name="history_title">Historique</string>
+    <string name="history_empty">Aucune nuit enregistrée pour l\'instant.\nLance une session ce soir et tes tendances apparaîtront ici.</string>
+    <string name="history_period_week">7 nuits</string>
+    <string name="history_period_month">30 nuits</string>
+    <string name="history_chart_events">Événements par nuit</string>
+    <string name="history_chart_minutes_by_category">Minutes bruyantes par nuit, par type de son</string>
+    <string name="history_night_summary">%1$d événements · %2$d min bruyantes</string>
+
+    <!-- Onboarding -->
+    <string name="onboarding_skip">Passer</string>
+    <string name="onboarding_next">Suivant</string>
+    <string name="onboarding_start">Commencer</string>
+    <string name="onboarding1_title">Écoute tes nuits</string>
+    <string name="onboarding1_text">Appuie sur « Je dors » au coucher. L\'application écoute toute la nuit et n\'enregistre un clip que quand un son dépasse le bruit de fond — ronflement, paroles, bruits inhabituels.</string>
+    <string name="onboarding2_title">100 % privé</string>
+    <string name="onboarding2_text">Tout reste sur ton téléphone. L\'application n\'a aucun accès Internet — c\'est vérifiable : la permission INTERNET est absente. Les clips non favoris sont supprimés automatiquement après quelques jours.</string>
+    <string name="onboarding3_title">Au réveil</string>
+    <string name="onboarding3_text">Ouvre le rapport de nuit : écoute chaque moment, regarde le graphe de bruit et suis tes tendances nuit après nuit. Conseil : téléphone branché et près du lit.</string>
+</resources>

@@ -20,10 +20,12 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
 import androidx.lifecycle.viewmodel.compose.viewModel
+import com.kiment.nightrecorder.R
 import com.kiment.nightrecorder.data.Settings
 import com.kiment.nightrecorder.data.SettingsRepository
 import kotlinx.coroutines.flow.SharingStarted
@@ -59,10 +61,13 @@ fun SettingsScreen(
     Scaffold(
         topBar = {
             TopAppBar(
-                title = { Text("Réglages") },
+                title = { Text(stringResource(R.string.settings_title)) },
                 navigationIcon = {
                     IconButton(onClick = onBack) {
-                        Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = "Retour")
+                        Icon(
+                            Icons.AutoMirrored.Filled.ArrowBack,
+                            contentDescription = stringResource(R.string.cd_back),
+                        )
                     }
                 },
             )
@@ -76,7 +81,7 @@ fun SettingsScreen(
             verticalArrangement = Arrangement.spacedBy(24.dp),
         ) {
             SettingSlider(
-                label = "Arrêt automatique",
+                label = stringResource(R.string.settings_autostop_label),
                 valueText = "%02dh%02d".format(settings.autoStopHour, settings.autoStopMinute),
                 value = settings.autoStopHour + settings.autoStopMinute / 60f,
                 range = 4f..12f,
@@ -86,27 +91,27 @@ fun SettingsScreen(
                     val minute = ((it - hour) * 60).roundToInt()
                     viewModel.setAutoStop(hour, minute)
                 },
-                description = "Heure à laquelle la session s'arrête toute seule le matin.",
+                description = stringResource(R.string.settings_autostop_desc),
             )
             SettingSlider(
-                label = "Rétention des clips",
-                valueText = "${settings.retentionDays} jours",
+                label = stringResource(R.string.settings_retention_label),
+                valueText = stringResource(
+                    R.string.settings_retention_value, settings.retentionDays,
+                ),
                 value = settings.retentionDays.toFloat(),
                 range = 1f..30f,
                 steps = 28,
                 onChange = { viewModel.setRetentionDays(it.roundToInt()) },
-                description = "Les clips non-favoris sont effacés après ce délai. " +
-                    "Les stats de nuit sont toujours conservées.",
+                description = stringResource(R.string.settings_retention_desc),
             )
             SettingSlider(
-                label = "Sensibilité (marge au-dessus du bruit de fond)",
+                label = stringResource(R.string.settings_margin_label),
                 valueText = "+${settings.marginDb.roundToInt()} dB",
                 value = settings.marginDb.toFloat(),
                 range = 6f..24f,
                 steps = 8,
                 onChange = { viewModel.setMarginDb(it.toDouble()) },
-                description = "Marge basse = plus sensible (plus de clips). " +
-                    "Marge haute = seulement les sons forts.",
+                description = stringResource(R.string.settings_margin_desc),
             )
         }
     }

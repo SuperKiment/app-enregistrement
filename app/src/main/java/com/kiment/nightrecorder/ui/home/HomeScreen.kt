@@ -17,6 +17,7 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Bedtime
+import androidx.compose.material.icons.filled.Insights
 import androidx.compose.material.icons.filled.Settings
 import androidx.compose.material.icons.filled.Stop
 import androidx.compose.material3.AlertDialog
@@ -39,9 +40,11 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.core.content.ContextCompat
 import androidx.lifecycle.viewmodel.compose.viewModel
+import com.kiment.nightrecorder.R
 import com.kiment.nightrecorder.data.db.SessionEntity
 import java.text.SimpleDateFormat
 import java.util.Date
@@ -60,6 +63,7 @@ private fun hasRecordPermission(context: Context): Boolean =
 @Composable
 fun HomeScreen(
     onOpenReport: (Long) -> Unit,
+    onOpenHistory: () -> Unit,
     onOpenSettings: () -> Unit,
     viewModel: HomeViewModel = viewModel(),
 ) {
@@ -107,10 +111,19 @@ fun HomeScreen(
     Scaffold(
         topBar = {
             TopAppBar(
-                title = { Text("Enregistreur de nuit") },
+                title = { Text(stringResource(R.string.app_name)) },
                 actions = {
+                    IconButton(onClick = onOpenHistory) {
+                        Icon(
+                            Icons.Default.Insights,
+                            contentDescription = stringResource(R.string.cd_history),
+                        )
+                    }
                     IconButton(onClick = onOpenSettings) {
-                        Icon(Icons.Default.Settings, contentDescription = "Réglages")
+                        Icon(
+                            Icons.Default.Settings,
+                            contentDescription = stringResource(R.string.cd_settings),
+                        )
                     }
                 },
             )
@@ -125,10 +138,13 @@ fun HomeScreen(
             verticalArrangement = Arrangement.spacedBy(16.dp),
         ) {
             if (activeSessionId != null) {
-                Text("Session en cours…", style = MaterialTheme.typography.titleMedium)
+                Text(
+                    stringResource(R.string.home_session_running),
+                    style = MaterialTheme.typography.titleMedium,
+                )
                 Button(onClick = { viewModel.stopSession() }) {
                     Icon(Icons.Default.Stop, contentDescription = null)
-                    Text("  Arrêter la session")
+                    Text("  " + stringResource(R.string.home_stop_session))
                 }
             } else {
                 Button(
@@ -140,12 +156,15 @@ fun HomeScreen(
                         contentDescription = null,
                         modifier = Modifier.size(28.dp),
                     )
-                    Text("  Je dors", style = MaterialTheme.typography.titleLarge)
+                    Text(
+                        "  " + stringResource(R.string.home_sleep_button),
+                        style = MaterialTheme.typography.titleLarge,
+                    )
                 }
             }
 
             Text(
-                "Nuits enregistrées",
+                stringResource(R.string.home_recorded_nights),
                 style = MaterialTheme.typography.titleMedium,
                 modifier = Modifier.fillMaxWidth(),
             )
@@ -163,27 +182,19 @@ fun HomeScreen(
     if (showDisclosure) {
         AlertDialog(
             onDismissRequest = { showDisclosure = false },
-            title = { Text("Enregistrement pendant le sommeil") },
-            text = {
-                Text(
-                    "Pendant une session de nuit, cette application utilise le microphone " +
-                        "pour enregistrer de l'audio, uniquement quand un son dépasse le " +
-                        "bruit de fond.\n\n" +
-                        "Tout reste sur ton téléphone : aucun enregistrement ni aucune " +
-                        "donnée ne quitte l'appareil (l'application n'a pas d'accès " +
-                        "Internet). Les clips non favoris sont supprimés automatiquement " +
-                        "après quelques jours.",
-                )
-            },
+            title = { Text(stringResource(R.string.disclosure_title)) },
+            text = { Text(stringResource(R.string.disclosure_text)) },
             confirmButton = {
                 TextButton(onClick = {
                     showDisclosure = false
                     viewModel.acceptDisclosure()
                     requestPermissionsThenStart()
-                }) { Text("J'accepte") }
+                }) { Text(stringResource(R.string.disclosure_accept)) }
             },
             dismissButton = {
-                TextButton(onClick = { showDisclosure = false }) { Text("Refuser") }
+                TextButton(onClick = { showDisclosure = false }) {
+                    Text(stringResource(R.string.disclosure_refuse))
+                }
             },
         )
     }
@@ -191,21 +202,18 @@ fun HomeScreen(
     if (showChargeWarning) {
         AlertDialog(
             onDismissRequest = { showChargeWarning = false },
-            title = { Text("Téléphone non branché") },
-            text = {
-                Text(
-                    "L'écoute dure toute la nuit : branche le téléphone pour " +
-                        "éviter de vider la batterie. Continuer quand même ?",
-                )
-            },
+            title = { Text(stringResource(R.string.charge_title)) },
+            text = { Text(stringResource(R.string.charge_text)) },
             confirmButton = {
                 TextButton(onClick = {
                     showChargeWarning = false
                     viewModel.startSession()
-                }) { Text("Continuer") }
+                }) { Text(stringResource(R.string.charge_continue)) }
             },
             dismissButton = {
-                TextButton(onClick = { showChargeWarning = false }) { Text("Annuler") }
+                TextButton(onClick = { showChargeWarning = false }) {
+                    Text(stringResource(R.string.charge_cancel))
+                }
             },
         )
     }
@@ -213,15 +221,12 @@ fun HomeScreen(
     if (showPermissionDenied) {
         AlertDialog(
             onDismissRequest = { showPermissionDenied = false },
-            title = { Text("Micro requis") },
-            text = {
-                Text(
-                    "Sans accès au micro, impossible d'écouter la nuit. " +
-                        "Autorise le micro dans Réglages système → Applications.",
-                )
-            },
+            title = { Text(stringResource(R.string.mic_required_title)) },
+            text = { Text(stringResource(R.string.mic_required_text)) },
             confirmButton = {
-                TextButton(onClick = { showPermissionDenied = false }) { Text("OK") }
+                TextButton(onClick = { showPermissionDenied = false }) {
+                    Text(stringResource(R.string.ok))
+                }
             },
         )
     }
@@ -229,8 +234,8 @@ fun HomeScreen(
 
 @Composable
 private fun SessionCard(session: SessionEntity, onClick: () -> Unit) {
-    val dayFormat = remember { SimpleDateFormat("EEEE d MMMM", Locale.FRENCH) }
-    val hourFormat = remember { SimpleDateFormat("HH:mm", Locale.FRENCH) }
+    val dayFormat = remember { SimpleDateFormat("EEEE d MMMM", Locale.getDefault()) }
+    val hourFormat = remember { SimpleDateFormat("HH:mm", Locale.getDefault()) }
     Card(onClick = onClick, modifier = Modifier.fillMaxWidth()) {
         Column(modifier = Modifier.padding(12.dp)) {
             Text(
@@ -238,7 +243,8 @@ private fun SessionCard(session: SessionEntity, onClick: () -> Unit) {
                     .replaceFirstChar { it.uppercase() },
                 style = MaterialTheme.typography.titleSmall,
             )
-            val end = session.endEpochMs?.let { hourFormat.format(Date(it)) } ?: "en cours"
+            val end = session.endEpochMs?.let { hourFormat.format(Date(it)) }
+                ?: stringResource(R.string.home_session_ongoing)
             Text(
                 "${hourFormat.format(Date(session.startEpochMs))} → $end",
                 style = MaterialTheme.typography.bodyMedium,

@@ -12,10 +12,22 @@ data class SessionEntity(
     val endEpochMs: Long? = null,
 )
 
+/** Catégorie de son d'un clip, stockée par sa [key] en base. */
+enum class ClipCategory(val key: String) {
+    SNORING("snoring"),
+    SPEECH("speech"),
+    OTHER("other");
+
+    companion object {
+        fun fromKey(key: String?): ClipCategory? = entries.firstOrNull { it.key == key }
+    }
+}
+
 /**
  * Un événement de la timeline. Si [incident] est vrai, pas de fichier audio :
  * c'est un marqueur (stockage plein, erreur micro). [filePath] nul si l'audio
- * a été supprimé par la rétention ou jamais écrit.
+ * a été supprimé par la rétention ou jamais écrit. [category] nul tant que le
+ * clip n'a pas été classifié (clés de [ClipCategory]).
  */
 @Entity(
     tableName = "clips",
@@ -37,6 +49,7 @@ data class ClipEntity(
     val favorite: Boolean = false,
     val incident: Boolean = false,
     val incidentMessage: String? = null,
+    val category: String? = null,
 )
 
 /** Agrégat de bruit par minute pour le graphe de nuit. */

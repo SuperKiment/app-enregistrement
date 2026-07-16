@@ -140,7 +140,7 @@ class NightRecordingService : Service() {
             it.start(object : AudioEngine.Listener {
                 override fun onFrame(frame: ShortArray) = handleFrame(frame)
                 override fun onError(message: String) {
-                    insertIncident("Erreur micro : $message")
+                    insertIncident(getString(R.string.incident_mic_error, message))
                 }
             })
         }
@@ -166,11 +166,11 @@ class NightRecordingService : Service() {
                     }.onFailure {
                         clipFile = null
                         runCatching { clipWriter.close() }
-                        insertIncident("Échec écriture clip : ${it.message}")
+                        insertIncident(getString(R.string.incident_clip_write_failed, it.message))
                     }
                 } else if (!storageIncidentReported) {
                     storageIncidentReported = true
-                    insertIncident("Stockage plein : clips audio suspendus, stats conservées")
+                    insertIncident(getString(R.string.incident_storage_full))
                 }
             }
             SoundDetector.Transition.EVENT_ONGOING -> {

@@ -17,6 +17,7 @@ class SessionRepository(context: Context) {
     val clipsDir: File = File(context.filesDir, "clips").apply { mkdirs() }
 
     fun observeSessions(): Flow<List<SessionEntity>> = sessionDao.observeAll()
+    fun observeAllClips(): Flow<List<ClipEntity>> = clipDao.observeAll()
     fun observeLatestSession(): Flow<SessionEntity?> = sessionDao.observeLatest()
     fun observeSession(id: Long): Flow<SessionEntity?> = sessionDao.observeById(id)
     fun observeClips(sessionId: Long): Flow<List<ClipEntity>> =
@@ -37,6 +38,10 @@ class SessionRepository(context: Context) {
         clipDao.setFavorite(clipId, favorite)
 
     suspend fun addNoiseSample(sample: NoiseSampleEntity) = noiseSampleDao.insert(sample)
+
+    /** Clips non-favoris dont l'audio expire avant [beforeEpochMs]. */
+    suspend fun expiredClips(beforeEpochMs: Long): List<ClipEntity> =
+        clipDao.findExpired(beforeEpochMs)
 
     /** Supprime fichiers + référence des clips non-favoris plus vieux que [beforeEpochMs]. */
     suspend fun deleteExpiredClips(beforeEpochMs: Long): Int {

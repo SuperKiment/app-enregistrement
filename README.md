@@ -12,6 +12,7 @@ App Android personnelle : elle écoute pendant que tu dors et te montre le matin
 - **Historique (2.0)** : tendances sur 7/30 nuits — événements par nuit, minutes bruyantes par type de son.
 - **Export (2.0)** : partage d'un clip (share sheet) ou copie dans Téléchargements (API 29+).
 - **Rétention** : les clips non-favoris sont effacés après N jours (défaut 7) ; les stats (et catégories) sont conservées.
+- **Sauvegarde (2.2)** : export zip (historique complet + audio des favoris) via le sélecteur de fichiers système, restauration sur un nouveau téléphone (remplace tout, atomique). Zéro permission supplémentaire.
 - **Langues** : anglais (défaut) et français ; onboarding au premier lancement.
 
 ## Confidentialité
@@ -46,7 +47,8 @@ Prérequis : JDK 17+, Android SDK (compileSdk 35). `minSdk 26` (Android 8+).
 - `classify/` — décodage M4A→PCM (`AudioDecoder`), YAMNet TFLite (`ClipClassifier`), réduction 521 classes→3 (`YamnetMapping`), orchestration (`ClassificationRepository`).
 - `data/` — Room (sessions, clips + catégorie, agrégats de bruit), DataStore (réglages), agrégats historiques (`NightSummaries`).
 - `export/` — partage et copie vers Downloads (`ClipExporter`).
+- `backup/` — sauvegarde/restauration zip (`BackupFormat`, `BackupWriter`, `BackupReader`).
 - `cleanup/` — worker quotidien de rétention (classifie avant de purger).
 - `ui/` — Compose : Onboarding, Home, Rapport de nuit, Historique, Réglages.
 
-Spécifications : [SPEC.md](SPEC.md) (V1), [docs/SPEC-2.0.md](docs/SPEC-2.0.md) (2.0).
+Spécifications : [SPEC.md](SPEC.md) (V1), [docs/SPEC-2.0.md](docs/SPEC-2.0.md) (2.0), [docs/SPEC-2.x.md](docs/SPEC-2.x.md) (2.1/2.2).

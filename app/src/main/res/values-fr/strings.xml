@@ -102,4 +102,21 @@
     <string name="onboarding2_text">Tout reste sur ton téléphone. L\'application n\'a aucun accès Internet — c\'est vérifiable : la permission INTERNET est absente. Les clips non favoris sont supprimés automatiquement après quelques jours.</string>
     <string name="onboarding3_title">Au réveil</string>
     <string name="onboarding3_text">Ouvre le rapport de nuit : écoute chaque moment, regarde le graphe de bruit et suis tes tendances nuit après nuit. Conseil : téléphone branché et près du lit.</string>
+
+    <!-- 2.2 : sauvegarde / restauration -->
+    <string name="settings_backup_section">Sauvegarde</string>
+    <string name="settings_backup_desc">Enregistre tout l\'historique et les clips favoris dans un fichier zip, à restaurer sur un nouveau téléphone. Tout reste local : tu choisis où va le fichier.</string>
+    <string name="settings_backup_estimate">Taille estimée : %s</string>
+    <string name="settings_backup_button">Sauvegarder les données</string>
+    <string name="settings_restore_button">Restaurer</string>
+    <string name="backup_done">Sauvegarde enregistrée.</string>
+    <string name="backup_failed">Échec de la sauvegarde. Rien n\'a été écrit.</string>
+    <string name="restore_confirm_title">Remplacer toutes les données ?</string>
+    <string name="restore_confirm_text">Restaurer cette sauvegarde effacera toutes les nuits, clips et réglages actuellement sur ce téléphone. C\'est irréversible.</string>
+    <string name="restore_confirm_ok">Tout remplacer</string>
+    <string name="dialog_cancel">Annuler</string>
+    <string name="restore_done">Données restaurées.</string>
+    <string name="restore_corrupted">Fichier de sauvegarde illisible ou corrompu. Rien n\'a été modifié.</string>
+    <string name="restore_too_recent">Cette sauvegarde vient d\'une version plus récente de l\'application. Mets d\'abord l\'application à jour.</string>
+    <string name="restore_blocked_session">Arrête la session de nuit avant de restaurer.</string>
 </resources>

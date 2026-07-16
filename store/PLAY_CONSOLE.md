@@ -134,6 +134,18 @@ La 2.1 (`versionCode 3`) : moins de faux déclenchements (durée minimale de son
 
 ---
 
+## Mise à jour 2.2 (2026-07)
+
+La 2.2 (`versionCode 4`) : sauvegarde/restauration locale (zip choisi via le sélecteur de fichiers système ; historique complet + audio des favoris). À faire dans la console :
+
+1. **Release** : uploader le nouvel AAB. Notes de version :
+   - FR : `Sauvegarde et restauration locales : emporte ton historique et tes clips favoris sur un nouveau téléphone.`
+   - EN : `Local backup and restore: bring your history and favorite clips to a new phone.`
+2. **Déclarations inchangées** : aucune nouvelle permission (sélecteur de fichiers système = zéro permission), aucun réseau → **Data Safety reste « aucune donnée collectée »** ; l'export est déclenché manuellement par l'utilisateur vers un emplacement qu'il choisit.
+3. Fiche store : bullet sauvegarde ajouté aux descriptions (`listing-fr.md` / `listing-en.md`), capture 05-reglages remplacée.
+
+---
+
 ## Checklist actions humaines (rien de bloquant côté code)
 
 - [ ] Héberger `privacy-policy.html`, noter l'URL

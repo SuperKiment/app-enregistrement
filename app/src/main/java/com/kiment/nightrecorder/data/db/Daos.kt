@@ -25,6 +25,13 @@ interface SessionDao {
 
     @Query("SELECT * FROM sessions WHERE endEpochMs IS NULL ORDER BY startEpochMs DESC LIMIT 1")
     suspend fun findOpen(): SessionEntity?
+
+    @Query("SELECT * FROM sessions ORDER BY startEpochMs")
+    suspend fun findAll(): List<SessionEntity>
+
+    /** Restauration : vide tout (clips et agrégats suivent par CASCADE). */
+    @Query("DELETE FROM sessions")
+    suspend fun deleteAll()
 }
 
 @Dao
@@ -76,6 +83,9 @@ interface ClipDao {
 
     @Query("SELECT * FROM clips WHERE incident = 0")
     fun observeAll(): Flow<List<ClipEntity>>
+
+    @Query("SELECT * FROM clips ORDER BY id")
+    suspend fun findAll(): List<ClipEntity>
 }
 
 @Dao
@@ -85,4 +95,7 @@ interface NoiseSampleDao {
 
     @Query("SELECT * FROM noise_samples WHERE sessionId = :sessionId ORDER BY minuteEpochMs")
     fun observeForSession(sessionId: Long): Flow<List<NoiseSampleEntity>>
+
+    @Query("SELECT * FROM noise_samples ORDER BY id")
+    suspend fun findAll(): List<NoiseSampleEntity>
 }

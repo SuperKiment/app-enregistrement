@@ -102,4 +102,21 @@
     <string name="onboarding2_text">Everything stays on your phone. The app has no Internet access at all — you can verify it: the INTERNET permission is absent. Non-favorite clips are deleted automatically after a few days.</string>
     <string name="onboarding3_title">In the morning</string>
     <string name="onboarding3_text">Open the night report: listen to each moment, see the noise graph, and follow your trends night after night. Tip: keep the phone plugged in and near the bed.</string>
+
+    <!-- 2.2 : sauvegarde / restauration -->
+    <string name="settings_backup_section">Backup</string>
+    <string name="settings_backup_desc">Save your full history and favorite clips to a zip file, and restore it on a new phone. Everything stays local: you choose where the file goes.</string>
+    <string name="settings_backup_estimate">Estimated size: %s</string>
+    <string name="settings_backup_button">Save data</string>
+    <string name="settings_restore_button">Restore</string>
+    <string name="backup_done">Backup saved.</string>
+    <string name="backup_failed">Backup failed. Nothing was written.</string>
+    <string name="restore_confirm_title">Replace all data?</string>
+    <string name="restore_confirm_text">Restoring this backup will erase all nights, clips and settings currently on this phone. This cannot be undone.</string>
+    <string name="restore_confirm_ok">Replace everything</string>
+    <string name="dialog_cancel">Cancel</string>
+    <string name="restore_done">Data restored.</string>
+    <string name="restore_corrupted">Unreadable or corrupted backup file. Nothing was changed.</string>
+    <string name="restore_too_recent">This backup comes from a newer version of the app. Update the app first.</string>
+    <string name="restore_blocked_session">Stop the night session before restoring.</string>
 </resources>

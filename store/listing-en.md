@@ -36,6 +36,8 @@ HOW IT WORKS
 
 📤 Export: share a clip or save it to your downloads, with one tap.
 
+💾 Backup: bring your full history and favorite clips to a new phone, through a simple zip file you store wherever you want.
+
 ⭐ Favorites: keep the clips that matter. The others are deleted automatically after a few days (adjustable); statistics are always kept.
 
 TOTAL PRIVACY

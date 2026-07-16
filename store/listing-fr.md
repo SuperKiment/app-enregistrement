@@ -36,6 +36,8 @@ COMMENT ÇA MARCHE
 
 📤 Export : partage un clip ou enregistre-le dans tes téléchargements, d'un geste.
 
+💾 Sauvegarde : emporte tout ton historique et tes clips favoris sur un nouveau téléphone, via un simple fichier zip que tu ranges où tu veux.
+
 ⭐ Favoris : garde les clips qui t'intéressent. Les autres sont supprimés automatiquement après quelques jours (réglable), les statistiques sont conservées.
 
 CONFIDENTIALITÉ TOTALE

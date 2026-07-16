@@ -27,15 +27,20 @@ COMMENT ÇA MARCHE
 
 ☀️ Le matin : arrêt automatique à l'heure choisie. Le rapport de nuit affiche :
 • la timeline des clips, écoutables d'un geste
+• le type de chaque son, détecté sur l'appareil : ronflement, parole ou autre
 • le graphe du niveau sonore de la nuit
 • les statistiques : nombre d'événements, durée bruyante, périodes agitées
+
+📈 Historique : suis tes tendances sur la semaine ou le mois — événements par nuit, minutes bruyantes par type de son. Ton ronflement évolue ? Tu le verras.
+
+📤 Export : partage un clip ou enregistre-le dans tes téléchargements, d'un geste.
 
 ⭐ Favoris : garde les clips qui t'intéressent. Les autres sont supprimés automatiquement après quelques jours (réglable), les statistiques sont conservées.
 
 CONFIDENTIALITÉ TOTALE
 
 Ce que tu dis en dormant ne regarde que toi. C'est pourquoi :
-• 100 % local : tout reste sur ton téléphone
+• 100 % local : tout reste sur ton téléphone, y compris la détection ronflement/parole (modèle embarqué dans l'application, aucun envoi)
 • Zéro accès Internet : l'application ne demande pas la permission réseau — c'est vérifiable dans l'APK, il lui est techniquement impossible d'envoyer quoi que ce soit
 • Pas de compte, pas de publicité, pas de statistiques d'usage
 • Suppression automatique des clips non favoris

@@ -109,6 +109,19 @@ Puis **Production → créer une release** → promouvoir l'AAB → envoyer en r
 
 ---
 
+## Mise à jour 2.0 (2026-07)
+
+La 2.0 (`versionCode 2`) ajoute : écran Historique, détection ronflement/parole/autre **on-device** (modèle TFLite embarqué dans l'APK), export de clips, app bilingue EN/FR, onboarding. À faire dans la console :
+
+1. **Release** : uploader le nouvel AAB sur la piste en cours (test fermé ou production selon l'avancement). Notes de version FR/EN :
+   - FR : `Historique multi-nuits, détection ronflement/parole sur l'appareil, export de clips, application disponible en anglais.`
+   - EN : `Multi-night history, on-device snoring/speech detection, clip export, app now available in English.`
+2. **Fiche store** : ajouter la langue **en-US** (textes : `listing-en.md`), mettre à jour la description FR (`listing-fr.md`), remplacer les captures (`screenshots/01…06`, mêmes fichiers pour FR et EN).
+3. **Déclarations inchangées** : aucune nouvelle permission ; la classification est locale → **Data Safety reste « aucune donnée collectée »** (la justification on-device couvre aussi le modèle embarqué). La déclaration foreground service microphone reste valable telle quelle.
+4. Rien d'autre à re-remplir : questionnaires de contenu, IARC et policy ne changent pas.
+
+---
+
 ## Checklist actions humaines (rien de bloquant côté code)
 
 - [ ] Héberger `privacy-policy.html`, noter l'URL

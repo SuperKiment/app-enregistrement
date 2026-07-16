@@ -7,7 +7,11 @@ App Android personnelle : elle écoute pendant que tu dors et te montre le matin
 - **Coucher** : bouton « Je dors » → service de premier plan qui écoute toute la nuit (notification persistante). Avertissement si le téléphone n'est pas branché.
 - **Nuit** : enregistrement déclenché par le son. Le seuil suit le bruit de fond (plancher glissant ~5 min + marge réglable), chaque clip inclut ~5 s de pré-déclenchement. Le niveau sonore est agrégé par minute.
 - **Matin** : arrêt automatique à l'heure choisie (ou bouton stop). Rapport de nuit : timeline des clips écoutables, favoris, graphe de bruit, stats (événements, durée bruyante, périodes agitées).
-- **Rétention** : les clips non-favoris sont effacés après N jours (défaut 7) ; les stats sont conservées.
+- **Catégories (2.0)** : chaque clip est étiqueté ronflement / parole / autre par un modèle audio local (YAMNet TFLite embarqué, aucun réseau). Classification à l'ouverture du rapport ou de l'historique, filet dans le worker de rétention avant purge.
+- **Historique (2.0)** : tendances sur 7/30 nuits — événements par nuit, minutes bruyantes par type de son.
+- **Export (2.0)** : partage d'un clip (share sheet) ou copie dans Téléchargements (API 29+).
+- **Rétention** : les clips non-favoris sont effacés après N jours (défaut 7) ; les stats (et catégories) sont conservées.
+- **Langues** : anglais (défaut) et français ; onboarding au premier lancement.
 
 ## Confidentialité
 
@@ -38,8 +42,10 @@ Prérequis : JDK 17+, Android SDK (compileSdk 35). `minSdk 26` (Android 8+).
 ## Architecture
 
 - `audio/` — capture micro (`AudioEngine`), détection (`SoundDetector`), pre-roll (`PreRollBuffer`), encodage AAC (`ClipWriter`), service de session (`NightRecordingService`).
-- `data/` — Room (sessions, clips, agrégats de bruit), DataStore (réglages).
-- `cleanup/` — worker quotidien de rétention.
-- `ui/` — Compose : Home, Rapport de nuit, Réglages.
+- `classify/` — décodage M4A→PCM (`AudioDecoder`), YAMNet TFLite (`ClipClassifier`), réduction 521 classes→3 (`YamnetMapping`), orchestration (`ClassificationRepository`).
+- `data/` — Room (sessions, clips + catégorie, agrégats de bruit), DataStore (réglages), agrégats historiques (`NightSummaries`).
+- `export/` — partage et copie vers Downloads (`ClipExporter`).
+- `cleanup/` — worker quotidien de rétention (classifie avant de purger).
+- `ui/` — Compose : Onboarding, Home, Rapport de nuit, Historique, Réglages.
 
-Spécification complète : [SPEC.md](SPEC.md).
+Spécifications : [SPEC.md](SPEC.md) (V1), [docs/SPEC-2.0.md](docs/SPEC-2.0.md) (2.0).
